@@ -1,0 +1,5 @@
+# ---- sitemapxml.jp の AI bot 用ツールで作成（2026-11-17） ----
+
+# AI の学習用の bot と、学習の制御用の名前を断る
+User-agent: Amazonbot
+Disallow: /
