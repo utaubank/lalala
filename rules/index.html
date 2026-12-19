@@ -336,8 +336,26 @@
   requestAnimationFrame(function(){plane.classList.add('go')});
   setTimeout(function(){plane.remove()},1200);
  }
- document.querySelectorAll('.dl-btn,#submit-btn').forEach(function(btn){
+ document.querySelectorAll('#submit-btn').forEach(function(btn){
   btn.addEventListener('click',function(){fly(btn)});
+ });
+})();
+</script>
+<style>
+.dl-btn{position:relative}
+.dl-ring{position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none}
+.dl-ring.go{opacity:1;animation:dlSpin .8s linear infinite}
+@keyframes dlSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.dl-ring.go{animation:none}}
+</style>
+<script>
+(function(){
+ document.querySelectorAll('.dl-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var ring=document.createElement('span'); ring.className='dl-ring go';
+   btn.appendChild(ring);
+   setTimeout(function(){ring.remove()},1600);
+  });
  });
 })();
 </script>
